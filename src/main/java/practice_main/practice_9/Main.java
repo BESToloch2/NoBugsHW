@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 public class Main {
     public static void main(String[] args) {
 
-        //Practice with FI creation
+        //moc_practice.Practice with FI creation
         MathOperationPractice<Double> sum = (a, b) -> a + b;
 
         System.out.println(sum.apply(4.0, 6.0));

@@ -46,7 +46,7 @@ public class LinkedListHW {
         LinkedListHW tasks = new LinkedListHW();
 
         tasks.addTask("Watch Lecture");
-        tasks.addTask("Coding Practice");
+        tasks.addTask("Coding moc_practice.Practice");
         tasks.addTask("HW Test");
 
         tasks.showQueue();
