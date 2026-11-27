@@ -1,9 +1,9 @@
-package mock_practice;
+package mock_live_coding_practice.nobugs;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class MockPractice {
+public class OperationsWithStrings {
 
     public static String returnReversedString(String input){
         String[] words = input.trim().replaceAll("\\s+", " ").split(" ");

@@ -1,4 +1,4 @@
-package mock_practice.TaskQueue_nov26;
+package mock_live_coding_practice.TaskQueue_nov26;
 public class Main {
     /*Requirements:
     store,
