@@ -1,4 +1,4 @@
-package mock_live_coding_practice.nobugs.algorithms;
+package mock_live_coding_practice.nobugs;
 
 import java.util.*;
 
