@@ -1,4 +1,4 @@
-package mock_live_coding_practice.TaskQueue_nov26;
+package mock_live_coding_practice.oop_queue_task_manager_nov26;
 import java.util.ArrayDeque;
 public class TaskManager {
     private final ArrayDeque<String> tasks;
