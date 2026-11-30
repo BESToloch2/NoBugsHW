@@ -1,4 +1,4 @@
-package mock_live_coding_practice.frequency_counter_nov28;
+package mock_live_coding_practice.gpt;
 import java.util.Stack;
 public class BalancedParentheses {
     /*Given: "()" -> true        "(()" -> false

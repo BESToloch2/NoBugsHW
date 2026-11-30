@@ -1,4 +1,4 @@
-package mock_live_coding_practice.oop_queue_task_manager_nov26;
+package mock_live_coding_practice.gpt.oop_queue_task_manager_nov26;
 public class Main {
     /*Requirements:
     store,
@@ -31,11 +31,7 @@ public class Main {
 - Handle empty queue.
 - Validate input.
     * */
-
-
-
-
-    public static void main(String[] args) {
+  public static void main(String[] args) {
         TaskManager manager = new TaskManager();
         manager.showNextTask();
         manager.processTask();
@@ -46,6 +42,5 @@ public class Main {
         manager.showNextTask();
         manager.processTask();
         manager.showAllTasks();
-
     }
 }
