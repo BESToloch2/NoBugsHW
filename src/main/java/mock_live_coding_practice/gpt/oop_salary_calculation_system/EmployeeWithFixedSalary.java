@@ -1,12 +1,20 @@
 package mock_live_coding_practice.gpt.oop_salary_calculation_system;
 
 public class EmployeeWithFixedSalary extends Employee {
-    double fixedSalaryRate;
-    public EmployeeWithFixedSalary(){
+
+    private double fixedSalaryRate;
+
+    public EmployeeWithFixedSalary(String name, double fixedSalaryRate){
+        super(name);
+        this.fixedSalaryRate = fixedSalaryRate;
 
     }
     @Override
-    private double calculateSalary() {
-        return 0;
+    double calculateSalary() {
+        return getFixedSalaryRate();
+    }
+
+    public double getFixedSalaryRate(){
+        return fixedSalaryRate;
     }
 }

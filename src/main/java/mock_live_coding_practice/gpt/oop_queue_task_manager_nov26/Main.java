@@ -10,19 +10,15 @@ public class Main {
 
     Entities:
     TaskManager
-
     State:
     TaskManager: ArrayDequeue tasks;
-
     Behavior:
     addTask(String task)
     processTask()
     showNextTask()
     showAllTasks()
-
     Relationships:
     TaskManager contains objects of Task
-
    Design:
 - ArrayDeque<String> for FIFO operations.
 - Private final collection.
