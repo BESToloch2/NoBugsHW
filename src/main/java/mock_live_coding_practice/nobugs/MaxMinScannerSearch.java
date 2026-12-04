@@ -8,10 +8,13 @@ import java.util.Objects;
 public class MaxMinScannerSearch {
     public static void main(String[] args) {
         List<User> users = new ArrayList<>();
-        users.add(new User("Khan", "Sunbaldi"));
         users.add(new User("Iren", "Karpenter"));
         users.add(new User("Pavel", "Morozov"));
         System.out.println(advancedFindMaxUser(users));
+
+        users.add(new User("Zaur", "Mambayev"));
+        users.add(new User("Xander", "Dragov"));
+        System.out.println(findMaxUser(users));
     }
 
     public static User advancedFindMaxUser(List<User> users){
@@ -21,14 +24,11 @@ public class MaxMinScannerSearch {
     public static User findMaxUser(List<User> users){
         User maxUser= users.get(0);
         for (User user : users){
-            if (user.compareTo(maxUser) < 0) maxUser = user;
+            int result = user.compareTo(maxUser);
+            if (result == 1) maxUser = user;
         }
-        return null;
+      return maxUser;
     }
-
-
-
-
 
 }
 
@@ -72,7 +72,7 @@ class User implements Comparable<User>{
 
     @Override
     public int compareTo(User o) {
-
-        return 0;
+        String fullName = getFirstName() + getLastName();
+        return (fullName.compareTo(new String(o.getFirstName() + o.getLastName())));
     }
 }
