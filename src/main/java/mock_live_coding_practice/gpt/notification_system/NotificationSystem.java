@@ -1,4 +1,4 @@
-package mock_live_coding_practice.gpt.oop_notification_system;
+package mock_live_coding_practice.gpt.notification_system;
 
 import java.util.ArrayList;
 import java.util.List;

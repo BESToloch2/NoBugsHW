@@ -1,4 +1,4 @@
-package mock_live_coding_practice.gpt.oop_notification_system;
+package mock_live_coding_practice.gpt.notification_system;
 
 public class SMS extends Notification{
     private final String text = "Verification code";
