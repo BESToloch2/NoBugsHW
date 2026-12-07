@@ -27,7 +27,41 @@ public class Main {
      Pet(name.isBlank()) || Pet(name == null) -> IllegalArgumentException,
      */
 
+    public static void main(String[] args) {
+        CareSystem careSystem = new CareSystem();
 
+        careSystem.feedAll();
 
+        //Happy Path
+           careSystem.addPet(new Cat("Tom"));
+           careSystem.addPet(new Dog("Rex"));
+           careSystem.addPet(new Dragon("Drogo"));
+           // Negative Case: Add a null pet
+           try{
+               careSystem.addPet(null);
+           }catch (IllegalArgumentException e) {
+               System.out.println(e.getMessage());
+           }
+           // Negative Case: Empty pet name
+           try{
+               careSystem.addPet(new Cat(""));
+           }catch (IllegalArgumentException e){
+               System.out.println(e.getMessage());
+           }
+           // Negative Case: Null pet name
+           try{
+               careSystem.addPet(new Cat(null));
+           }catch (IllegalArgumentException e){
+               System.out.println(e.getMessage());
+           }
+           // Negative Case: Whitespace-only pet name
+           try{
+               careSystem.addPet(new Cat("   "));
+           }catch (IllegalArgumentException e){
+               System.out.println(e.getMessage());
+           }
+           careSystem.feedAll();
+           careSystem.sleepAll();
 
+    }
 }

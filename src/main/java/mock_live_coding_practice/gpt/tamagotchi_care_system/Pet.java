@@ -5,12 +5,12 @@ public abstract class Pet {
     private final String name;
 
     protected Pet(String name) {
-        if (name == null || name.isBlank()) throw new IllegalArgumentException("name can not be null or empty");
+        if (name == null || name.isBlank()) throw new IllegalArgumentException("Pet name can not be null or empty");
         this.name = name;
     }
 
-    abstract void eat();
-    abstract void sleep();
+   public abstract void eat();
+    public abstract void sleep();
 
     public String getName(){
         return name;
