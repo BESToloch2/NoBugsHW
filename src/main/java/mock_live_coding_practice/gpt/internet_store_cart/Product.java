@@ -1,5 +1,7 @@
 package mock_live_coding_practice.gpt.internet_store_cart;
 
+import java.util.Objects;
+
 public class Product {
     private final String name;
     private final double price;
@@ -19,5 +21,17 @@ public class Product {
 
     public double getPrice(){
         return price;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Product product = (Product) o;
+        return Double.compare(price, product.price) == 0 && Objects.equals(name, product.name);
+    }
+
+    @Override
+   public int hashCode(){
+        return Objects.hash(name, price);
     }
 }

@@ -15,7 +15,7 @@ public class Main {
     /Design:
 
     private final Map<Product, quantity> cart; Map<Product, quantity> getProducts();
-    product can not be null
+    product can not be null -> IllegalArgumentException
     final private name; final private price; getName(); getPrice();
     name can not be null or empty;
     price can not be negative or NaN и бесконечная цена;
@@ -38,7 +38,19 @@ public class Main {
         sc.printContents();
         System.out.println("Total: $" + sc.calculateTotal());
 
+        sc.deleteProduct(charger);
+        sc.printContents();
 
+        sc.changeQuantity(phone, true);
+        sc.printContents();
+        System.out.println("Total(after phone increment): $" + sc.calculateTotal());
 
+        sc.changeQuantity(phone, false);
+        sc.printContents();
+        System.out.println("Total(after phone decrement): $" + sc.calculateTotal());
+
+        sc.changeQuantity(phone, false);
+        sc.printContents();
+        System.out.println("Total(after phone decrement): $" + sc.calculateTotal());
     }
 }

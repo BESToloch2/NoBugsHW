@@ -9,36 +9,26 @@ public class ShoppingCart {
     public ShoppingCart(){
         cart = new HashMap<>();
     }
+
+    private void validateProduct(Product product){
+        if (product == null) throw new IllegalArgumentException("Product can not be null");
+    }
     public void addProduct(Product product){
-        if(product == null) throw new IllegalArgumentException("Product can not be null");
-
-        /*if (cart.containsKey(product)){
-            Integer value = cart.get(product);
-            cart.put(product, value + 1);
-        }else {
-            cart.put(product, 1);
-        }*/
-
-        //cart.getOrDefault(product, 1);
+        validateProduct(product);
         cart.put(product, cart.getOrDefault(product, 0) + 1);
     }
 
     public void deleteProduct(Product product){
-        if (!cart.containsKey(product)) throw new IllegalArgumentException("Product is not in the shopping cart");
+        validateProduct(product);
         cart.remove(product);
     }
 
     public void changeQuantity(Product product, boolean isIncreasing){
-        if(product == null) throw new IllegalArgumentException("Product can not be null");
+        validateProduct(product);
         if (!cart.containsKey(product)) throw new IllegalArgumentException("Product is not in the shopping cart");
-        if (isIncreasing){
-            Integer value = cart.get(product);
-            cart.put(product, value + 1);
 
-        }else{
-            Integer value = cart.get(product);
-            cart.put(product, value - 1);
-        }
+        cart.compute(product, (p, value) -> value + (isIncreasing ? 1 : -1));
+
         if(cart.get(product).equals(0)) cart.remove(product);
     }
 
@@ -48,7 +38,6 @@ public class ShoppingCart {
         for (Map.Entry<Product, Integer> entry : cart.entrySet()){
             total += entry.getKey().getPrice() * entry.getValue();
         }
-
         return total;
     }
 
