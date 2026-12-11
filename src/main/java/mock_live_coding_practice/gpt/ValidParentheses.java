@@ -43,4 +43,24 @@ public class ValidParentheses {
         }
         return counter == 0;
     }
+    //Time Complexity: O(n) Auxiliary Space Complexity: O(1)
+
+    public static void main(String[] args) {
+        System.out.println(isParenthesesSequenceCorrect("()"));
+        System.out.println(isParenthesesSequenceCorrect("(())"));
+        System.out.println(isParenthesesSequenceCorrect("()()"));
+        System.out.println(isParenthesesSequenceCorrect("(())()"));
+        System.out.println(isParenthesesSequenceCorrect(""));
+
+        try {
+            System.out.println(isParenthesesSequenceCorrect(null));
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println(isParenthesesSequenceCorrect(")"));
+        System.out.println(isParenthesesSequenceCorrect("())"));
+        System.out.println(isParenthesesSequenceCorrect("(()"));
+        System.out.println(isParenthesesSequenceCorrect("())("));
+    }
 }
