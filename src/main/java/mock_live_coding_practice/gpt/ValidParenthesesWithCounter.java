@@ -1,8 +1,6 @@
 package mock_live_coding_practice.gpt;
 
-import java.util.Arrays;
-
-public class ValidParentheses {
+public class ValidParenthesesWithCounter {
     /*\Requirements:
     input: String
     output: boolean
@@ -63,4 +61,5 @@ public class ValidParentheses {
         System.out.println(isParenthesesSequenceCorrect("(()"));
         System.out.println(isParenthesesSequenceCorrect("())("));
     }
+
 }
