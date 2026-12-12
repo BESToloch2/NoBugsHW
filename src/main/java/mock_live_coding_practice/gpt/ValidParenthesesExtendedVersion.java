@@ -35,7 +35,6 @@ public class ValidParenthesesExtendedVersion {
      }
     4. if at the end our stack is not empty -> false : true
 
-
     \Dry Run
     "{[()]}" ->	true
     Iteration       Element     Stack
@@ -55,7 +54,6 @@ public class ValidParenthesesExtendedVersion {
         for ( Character c : str.toCharArray()){
             //if element is not an allowed character
             if ("()[]{}".indexOf(c) == -1) throw new IllegalArgumentException("Invalid character: " + c);
-
             // 1. If the stack is empty and the current character is a closing bracket -> return false
             //push(c)	Добавляет элемент на вершину	addFirst(c)
             if (stack.isEmpty() && (c == ')' || c == '}' || c == ']')) {
@@ -64,9 +62,8 @@ public class ValidParenthesesExtendedVersion {
             //2.  if element is opening bracket of any type -> add it to a stack
             if (c == '(' || c == '{' || c == '['){
                 stack.push(c);
-            }
-            //3. if element is closing bracket of a same typa as a top element of the stack -> delete top element of the stack : return false
-            if (c == ')' && stack.peek() == '(') {
+                //3. if element is closing bracket of a same typa as a top element of the stack -> delete top element of the stack : return false
+            } else if (c == ')' && stack.peek() == '(') {
                 stack.pop();
             } else if (c == '}' && stack.peek() == '{'){
                 stack.pop();
@@ -75,8 +72,39 @@ public class ValidParenthesesExtendedVersion {
             }else {
                 return false;
             }
-
         }
         return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isParenthesesSequenceCorrectAdvanced(""));
+        System.out.println(isParenthesesSequenceCorrectAdvanced("()[]{}"));
+        System.out.println(isParenthesesSequenceCorrectAdvanced("{[()]}"));
+        System.out.println(isParenthesesSequenceCorrectAdvanced("[]({})"));
+        System.out.println(isParenthesesSequenceCorrectAdvanced("}"));
+        System.out.println(isParenthesesSequenceCorrectAdvanced("["));
+        System.out.println(isParenthesesSequenceCorrectAdvanced("(]"));
+        System.out.println(isParenthesesSequenceCorrectAdvanced("([)]"));
+        System.out.println(isParenthesesSequenceCorrectAdvanced(")a"));
+        try {
+            System.out.println(isParenthesesSequenceCorrectAdvanced(null));
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+        try {
+            System.out.println(isParenthesesSequenceCorrectAdvanced("12345"));
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+        try {
+            System.out.println(isParenthesesSequenceCorrectAdvanced("AbC"));
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+        try {
+            System.out.println(isParenthesesSequenceCorrectAdvanced("!@#$%^&*_+-="));
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
     }
 }
