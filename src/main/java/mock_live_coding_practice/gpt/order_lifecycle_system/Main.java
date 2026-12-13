@@ -69,7 +69,8 @@ public class Main {
         }catch (IllegalArgumentException e){
             System.out.println(e.getMessage());
         }
-
+        Order order4 = new Order("!@#");
+        Order order5 = new Order("12_AD-1.2");
         //HappyPath
         System.out.println("Status order1 after creation: " + order1.getState());
         order1.pay();
@@ -83,17 +84,29 @@ public class Main {
         }catch (IllegalStateException e){
             System.out.println(e.getMessage());
         }
-
         //Positive case for cancellation
         System.out.println("Status order2 after creation: " + order2.getState());
         order2.cancel();
         System.out.println("Status order2 after cancellation: " + order2.getState());
-
         //State Integrity
         try {
             order2.ship();
         } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
         }
+        //Positive Case: PAID -> CANCELED
+        System.out.println("Status order4 after creation: " + order4.getState());
+        order4.pay();
+        System.out.println("Status order4 after pay: " + order4.getState());
+        order4.cancel();
+        System.out.println("Status order4 after cancellation: " + order4.getState());
+        //Negative Case: CREATED → SHIPPED
+        try {
+            System.out.println("Status order5 after creation: " + order5.getState());
+            order5.ship();
+        }catch (IllegalStateException e){
+            System.out.println(e.getMessage());
+        }
+        System.out.println("Status order5 after unsuccessful shipping after creation: " + order5.getState());
     }
 }

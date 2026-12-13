@@ -20,30 +20,26 @@ public class Order {
     public void pay(){
         if (state != State.CREATED){
             throw new IllegalStateException("Expected state: CREATED. Actual state: " + state);
-        }else{
-            state = State.PAID;
         }
+            state = State.PAID;
     }
     public void ship(){
-        if (state != State.PAID){
+        if (state != State.PAID) {
             throw new IllegalStateException("Expected state: PAID. Actual state: " + state);
-        }else{
-            state = State.SHIPPED;
         }
+            state = State.SHIPPED;
     }
     public void deliver(){
-        if (getState() != State.SHIPPED){
-            throw new IllegalStateException("Expected state: SHIPED. Actual state: " + state);
-        }else{
-            state = State.DELIVERED;
+        if (state != State.SHIPPED){
+            throw new IllegalStateException("Expected state: SHIPPED. Actual state: " + state);
         }
+            state = State.DELIVERED;
     }
     public void cancel(){
-        if (state != State.CREATED && state != State.PAID){
+        if (state != State.CREATED && state != State.PAID) {
             throw new IllegalStateException("Expected state: CREATED or PAID. Actual state: " + state);
-        }else{
-            state = State.CANCELED;
         }
+            state = State.CANCELED;
     }
-    }
+}
 
