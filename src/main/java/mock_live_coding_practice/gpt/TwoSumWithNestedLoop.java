@@ -1,8 +1,8 @@
 package mock_live_coding_practice.gpt;
 
-import java.util.Arrays;
+import java.util.*;
 
-public class TwoSum {
+public class TwoSumWithNestedLoop {
     /*Requirements: Find two elements whose sum equals target and return their indices
     input: int[], int target
     output: int[index1, index2]
@@ -59,7 +59,7 @@ public class TwoSum {
         return null ;
     }
     //Complexity & Optimization:
-    //My solution has O(n²) (Big O of n squared) time complexity in the worst case because it uses two nested loops to check all possible pairs of elements.
+    //My solution has an average time complexity of O(n²) (Big O of n squared) because it uses two nested loops to check all possible pairs of elements.
     //My solution has O(1) auxiliary space complexity because it uses a fixed number of variables, regardless of the input size.
     //Запомни выражение regardless of the input size — независимо от размера входных данных.
 
